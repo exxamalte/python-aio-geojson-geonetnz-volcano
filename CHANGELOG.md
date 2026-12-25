@@ -1,5 +1,8 @@
 # Changes
 
+## Unreleased
+* Removed the `pytz` dependency. `datetime.UTC` is used instead.
+
 ## 2026.6.0 (29/06/2026)
 * Added Python 3.13 support.
 * Added Python 3.14 support.

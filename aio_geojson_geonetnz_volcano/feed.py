@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 import logging
 from typing import Optional
 
 from aio_geojson_client.feed import GeoJsonFeed
 from aiohttp import ClientSession
-import pytz
 
 from aio_geojson_geonetnz_volcano.consts import URL
 
@@ -34,7 +33,7 @@ class GeonetnzVolcanoFeed(GeoJsonFeed):
 
     def _now(self):
         """Return now with timezone."""
-        return datetime.now(pytz.utc)
+        return datetime.now(UTC)
 
     def _extract_last_timestamp(self, feed_entries) -> datetime | None:
         """Extract timestamp. This feed does not provide a timestamp."""
