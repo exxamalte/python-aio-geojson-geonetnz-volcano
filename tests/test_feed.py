@@ -1,6 +1,7 @@
 """Test for the GeoNet NZ Volcanic Alert Level GeoJSON feed."""
 
 import asyncio
+from datetime import UTC, datetime
 from http import HTTPStatus
 
 from aio_geojson_client.consts import UPDATE_OK
@@ -78,3 +79,13 @@ async def test_empty_feed(mock_aiointercept):
         assert entries is not None
         assert len(entries) == 0
         assert feed.last_timestamp is None
+
+
+def test_now_is_utc():
+    """Test now is computed in UTC."""
+    feed = GeonetnzVolcanoFeed(None, (-41.2, 174.7))
+    before_now_call = datetime.now(UTC)
+    computed_now = feed._now()  # noqa: SLF001
+    after_now_call = datetime.now(UTC)
+    assert computed_now.tzinfo is UTC
+    assert before_now_call <= computed_now <= after_now_call
