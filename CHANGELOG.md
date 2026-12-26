@@ -1,6 +1,8 @@
 # Changes
 
 ## Unreleased
+* Code quality: suppressed the `PLR0917` (too many positional arguments) warning on `GeonetnzVolcanoFeedManager.__init__`, whose signature is kept for compatibility.
+* README example: formatted, and uses `asyncio.run()` instead of the deprecated `asyncio.get_event_loop()`.
 * Type hints: `_extract_from_feed` is annotated with `Feature | FeatureCollection` and `dict | None`, as in the parent library.
 * Removed the `pytz` dependency. `datetime.UTC` is used instead.
 

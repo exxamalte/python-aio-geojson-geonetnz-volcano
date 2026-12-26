@@ -14,7 +14,7 @@ _LOGGER = logging.getLogger(__name__)
 class GeonetnzVolcanoFeedManager(FeedManagerBase):
     """Feed Manager for GeoNet NZ Volcanic Alert Level feed."""
 
-    def __init__(
+    def __init__(  # noqa: PLR0917  # Positional parameters kept for compatibility.
         self,
         websession: ClientSession,
         generate_callback,
