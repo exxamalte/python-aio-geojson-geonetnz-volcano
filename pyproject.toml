@@ -166,3 +166,11 @@ split-on-trailing-comma = false
 testpaths = [
     "tests",
 ]
+
+[tool.mypy]
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+# geojson doesn't ship type hints in its released versions.
+module = ["geojson.*"]
+ignore_missing_imports = true
