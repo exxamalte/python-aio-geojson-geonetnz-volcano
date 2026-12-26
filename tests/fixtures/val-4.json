@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          175.896,
+          -38.784
+        ]
+      },
+      "properties": {
+        "volcanoID": "volcano1",
+        "volcanoTitle": "Volcano 1",
+        "level": 0,
+        "activity": "No volcanic unrest.",
+        "hazards": "Volcanic environment hazards."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          175.641727,
+          -39.133318
+        ]
+      },
+      "properties": {
+        "volcanoTitle": "Volcano without ID",
+        "level": 0,
+        "activity": "No volcanic unrest.",
+        "hazards": "Volcanic environment hazards."
+      }
+    }
+  ]
+}
