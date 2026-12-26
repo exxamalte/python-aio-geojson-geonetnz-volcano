@@ -175,3 +175,36 @@ async def test_feed_manager(mock_aiointercept):
         assert entries["volcano2"].title == "Volcano 2 UPDATED"
         assert feed_manager.last_update is not last_update
         assert feed_manager.last_update_successful is not last_update_successful
+
+
+@pytest.mark.asyncio
+async def test_feed_manager_skips_entries_without_id(mock_aiointercept):
+    """Test entries without an external id are not stored or created."""
+    home_coordinates = (-41.2, 174.7)
+    mock_aiointercept.get(
+        "https://api.geonet.org.nz/volcano/val",
+        status=HTTPStatus.OK,
+        body=load_fixture("val-4.json"),
+    )
+
+    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+        generated_entity_external_ids = []
+
+        async def _generate_entity(external_id):
+            """Generate new entity."""
+            generated_entity_external_ids.append(external_id)
+
+        async def _noop(external_id):
+            """Do nothing."""
+
+        feed_manager = GeonetnzVolcanoFeedManager(
+            websession,
+            _generate_entity,
+            _noop,
+            _noop,
+            home_coordinates,
+        )
+        await feed_manager.update()
+
+        assert generated_entity_external_ids == ["volcano1"]
+        assert list(feed_manager.feed_entries) == ["volcano1"]
