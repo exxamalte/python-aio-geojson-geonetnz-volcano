@@ -1,6 +1,5 @@
 """Test for the GeoNet NZ Volcanic Alert Level GeoJSON feed manager."""
 
-import asyncio
 from http import HTTPStatus
 from unittest import mock as async_mock
 
@@ -22,7 +21,7 @@ async def test_feed_manager(mock_aiointercept):
         body=load_fixture("val-1.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         # This will just record calls and keep track of external ids.
         generated_entity_external_ids = []
         updated_entity_external_ids = []
@@ -187,7 +186,7 @@ async def test_feed_manager_skips_entries_without_id(mock_aiointercept):
         body=load_fixture("val-4.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         generated_entity_external_ids = []
 
         async def _generate_entity(external_id):

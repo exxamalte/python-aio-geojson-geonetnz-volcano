@@ -1,6 +1,5 @@
 """Test for the GeoNet NZ Volcanic Alert Level GeoJSON feed."""
 
-import asyncio
 from datetime import UTC, datetime
 from http import HTTPStatus
 
@@ -23,7 +22,7 @@ async def test_update_ok(mock_aiointercept):
         body=load_fixture("val-1.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         feed = GeonetnzVolcanoFeed(websession, home_coordinates)
         assert (
             repr(feed) == "<GeonetnzVolcanoFeed(home=(-41.2, 174.7), "
@@ -67,7 +66,7 @@ async def test_empty_feed(mock_aiointercept):
         body=load_fixture("val-2.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         feed = GeonetnzVolcanoFeed(websession, home_coordinates)
         assert (
             repr(feed) == "<GeonetnzVolcanoFeed(home=(-41.2, 174.7), "

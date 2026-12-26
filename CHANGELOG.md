@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+* Tests no longer use the deprecated `loop` argument of `ClientSession`. A coverage gate of 95% is enforced in `.coveragerc`.
 * Code quality: suppressed the `PLR0917` (too many positional arguments) warning on `GeonetnzVolcanoFeedManager.__init__`, whose signature is kept for compatibility.
 * README example: formatted, and uses `asyncio.run()` instead of the deprecated `asyncio.get_event_loop()`.
 * Type hints: `_extract_from_feed` is annotated with `Feature | FeatureCollection` and `dict | None`, as in the parent library. The constructors, `_new_entry`, `_now` and the overridden feed manager hooks are annotated too. mypy passes for the library.
