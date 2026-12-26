@@ -44,17 +44,19 @@ Status Codes
 import asyncio
 from aiohttp import ClientSession
 from aio_geojson_geonetnz_volcano import GeonetnzVolcanoFeed
+
+
 async def main() -> None:
-    async with ClientSession() as websession:    
+    async with ClientSession() as websession:
         # Home Coordinates: Latitude: -41.2, Longitude: 174.7
         # Filter radius: 200 km
-        feed = GeonetnzVolcanoFeed(websession, 
-                                   (-41.2, 174.7),
-                                   filter_radius=200)
+        feed = GeonetnzVolcanoFeed(websession, (-41.2, 174.7), filter_radius=200)
         status, entries = await feed.update()
         print(status)
         print(entries)
-asyncio.get_event_loop().run_until_complete(main())
+
+
+asyncio.run(main())
 ```
 
 ## Feed entry properties
