@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 import logging
-from typing import Optional
 
 from aio_geojson_client.feed import GeoJsonFeed
 from aiohttp import ClientSession
+from geojson import Feature, FeatureCollection
 
 from aio_geojson_geonetnz_volcano.consts import URL
 
@@ -39,6 +39,6 @@ class GeonetnzVolcanoFeed(GeoJsonFeed):
         """Extract timestamp. This feed does not provide a timestamp."""
         return None
 
-    def _extract_from_feed(self, feed) -> Optional:
+    def _extract_from_feed(self, feed: Feature | FeatureCollection) -> dict | None:
         """Extract global metadata from feed."""
         return None

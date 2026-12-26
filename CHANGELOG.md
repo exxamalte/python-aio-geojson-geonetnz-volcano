@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+* Type hints: `_extract_from_feed` is annotated with `Feature | FeatureCollection` and `dict | None`, as in the parent library.
 * Removed the `pytz` dependency. `datetime.UTC` is used instead.
 
 ## 2026.6.0 (29/06/2026)
